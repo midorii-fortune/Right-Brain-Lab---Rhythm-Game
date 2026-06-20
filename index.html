@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Right Brain Lab - Rhythm Game</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-panel" aria-labelledby="game-title">
+        <div class="brand-mark" aria-hidden="true">MILK</div>
+        <div>
+          <p class="lab-name">Right Brain Lab</p>
+          <h1 id="game-title">やさしいリズム実験</h1>
+          <p id="instructionText" class="instruction">
+            中央の線に食材が近づいたら、今日のルールに合うものだけクリックしましょう。
+          </p>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="ゲーム設定">
+        <p id="todayNote" class="today-note">今日の実験</p>
+        <div class="day-tabs" role="tablist" aria-label="日替わりルール" hidden>
+          <button class="day-button active" type="button" data-day="day1">Day1</button>
+          <button class="day-button" type="button" data-day="day2">Day2</button>
+          <button class="day-button" type="button" data-day="day3">Day3</button>
+          <button class="day-button" type="button" data-day="day4">Day4</button>
+          <button class="day-button" type="button" data-day="day5">Day5</button>
+        </div>
+        <button id="startButton" class="start-button" type="button">スタート</button>
+      </section>
+
+      <section class="status-bar" aria-label="スコア">
+        <div>
+          <span class="status-label">スコア</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div>
+          <span class="status-label">正解</span>
+          <strong id="correctValue">0</strong>
+        </div>
+        <div>
+          <span id="targetLabel" class="status-label">ケーキ予定</span>
+          <strong id="targetValue">6個</strong>
+        </div>
+        <div>
+          <span class="status-label">のこり</span>
+          <strong id="timeValue">30秒</strong>
+        </div>
+      </section>
+
+      <section class="lab-stage" aria-label="ゲームエリア">
+        <div class="stage-header">
+          <span id="ruleBadge" class="rule-badge">ケーキを探せ</span>
+          <span id="messageText" class="message-text">準備ができたらスタートしてください。</span>
+        </div>
+        <div id="lane" class="lane">
+          <div class="lane-glow" aria-hidden="true"></div>
+          <div class="judge-line" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <div id="overlay" class="overlay visible">
+        <div class="overlay-panel">
+          <p id="overlayTitle">Day1 ケーキを探せ</p>
+          <span id="overlayBody">ショートケーキ、カップケーキ、クッキーだけをクリック。</span>
+          <button id="overlayStartButton" class="overlay-start" type="button">このルールでスタート</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
